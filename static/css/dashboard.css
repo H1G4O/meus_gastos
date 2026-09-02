@@ -8,6 +8,10 @@
  * Sidebar
  */
 
+.sidebar {
+    min-height: calc(100vh - 48px);
+}
+
 @media (min-width: 768px) {
   .sidebar .offcanvas-lg {
     position: -webkit-sticky;
