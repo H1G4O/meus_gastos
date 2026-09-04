@@ -1,7 +1,24 @@
 const usernameField = document.querySelector('#usernameField');
 const emailField = document.querySelector('#emailField');
+const passwordField = document.querySelector('#passwordField');
+
 const usernameFeedbackArea = document.querySelector('.usernameFeedbackArea');
 const emailFeedbackArea = document.querySelector('.emailFeedbackArea');
+const showPasswordToggle = document.querySelector('.showPasswordToggle');
+
+const handleToggleInput = (e)=>{
+    if(showPasswordToggle.textContent === "Show Password"){
+        showPasswordToggle.textContent = "Hide Password";
+
+        passwordField.setAttribute("type", "text");
+
+    }else{
+        showPasswordToggle.textContent = "Show Password";
+
+        passwordField.setAttribute("type", "password");
+
+    };
+};
 
 
 usernameField.addEventListener("keyup", (e)=>{
@@ -49,3 +66,5 @@ emailField.addEventListener("keyup", (e)=>{
         });
     }
 });
+
+showPasswordToggle.addEventListener("click", handleToggleInput);
