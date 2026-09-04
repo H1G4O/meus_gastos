@@ -1,7 +1,23 @@
 from django.shortcuts import render
 from django.views import View
+import json
+from django.http import JsonResponse
+from django.contrib.auth.models import User
 
 # Create your views here.
+class UsernameRegistrationView(View):
+    def post(self, request):
+        data = json.loads(request.body)
+        username = data['username']
+
+        if not username.isalnum():
+            return JsonResponse({'username_error':'Username can only contain letters and numbers.'}, status = 400)
+        if User.objects.filter(username = username):
+            return JsonResponse({'username_error':'Sorry, this username is alredy in use!'}, status = 400)
+
+
+        return JsonResponse({'username_valid': True})
+    
 class RegistrationView(View):
     def get(self, request):
         return render(request, 'authentication/register.html')
