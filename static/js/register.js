@@ -5,6 +5,7 @@ const passwordField = document.querySelector('#passwordField');
 const usernameFeedbackArea = document.querySelector('.usernameFeedbackArea');
 const emailFeedbackArea = document.querySelector('.emailFeedbackArea');
 const showPasswordToggle = document.querySelector('.showPasswordToggle');
+const submitBtn = document.querySelector('.submit-btn')
 
 const handleToggleInput = (e)=>{
     if(showPasswordToggle.textContent === "Show Password"){
@@ -19,7 +20,6 @@ const handleToggleInput = (e)=>{
 
     };
 };
-
 
 usernameField.addEventListener("keyup", (e)=>{
     const usernameVal = e.target.value;
@@ -36,9 +36,13 @@ usernameField.addEventListener("keyup", (e)=>{
             console.log("data", data);
 
             if(data.username_error){
+                submitBtn.disabled = true;
+
                 usernameField.classList.add("is-invalid");
                 usernameFeedbackArea.style.display = "block";
                 usernameFeedbackArea.innerHTML = `<p>${data.username_error}</p>`;
+            }else{
+                submitBtn.removeAttribute('disabled');
             }
         });
     }
@@ -59,9 +63,13 @@ emailField.addEventListener("keyup", (e)=>{
             console.log("data", data);
 
             if(data.email_error){
+                submitBtn.disabled = true;
+
                 emailField.classList.add("is-invalid");
                 emailFeedbackArea.style.display = "block";
                 emailFeedbackArea.innerHTML = `<p>${data.email_error}</p>`;
+            }else{
+                submitBtn.removeAttribute('disabled');
             }
         });
     }

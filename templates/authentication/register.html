@@ -12,12 +12,15 @@
         </div>
         <div class="card-body">
             <form action="" method="post">
+                {% csrf_token %}
+                {% include 'partials/_messages.html' %}
 
                 <div class="form-group py-1">
                     <input type="text" 
                     name="username" 
                     placeholder="Username" 
                     id="usernameField" 
+                    value="{{fieldValues.username}}"
                     class="form-control form-control-sm"/>
                 </div>
                 <div class="usernameFeedbackArea" style="display: none;">
@@ -29,7 +32,9 @@
                     name="email" 
                     placeholder="Email" 
                     id="emailField" 
+                    value="{{fieldValues.email}}"
                     class="form-control form-control-sm"/>
+                    
                 </div>
                 <div class="emailFeedbackArea" style="display: none;"></div>
 
@@ -43,7 +48,7 @@
                     <small class="float-end py-2 showPasswordToggle">Show Password</small>
                 </div>
                 
-                <input type="submit" value="Register" class="btn w-100 btn-primary"/>
+                <input type="submit" value="Register" class="btn w-100 btn-primary submit-btn"/>
 
             </form>
         </div>
